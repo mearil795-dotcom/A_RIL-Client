@@ -1,0 +1,7 @@
+{
+ "schemaVersion":1,"id":"arilclient","version":"${version}","name":"A_RIL Client",
+ "description":"Premium-style draggable HUD and glass-inspired client dashboard.",
+ "authors":["A_RIL"],"environment":"client",
+ "entrypoints":{"client":["my.aril.client.ArilClient"]},
+ "depends":{"fabricloader":">=0.18.1","minecraft":"~1.21.11","java":">=21","fabric-api":"*"}
+}
