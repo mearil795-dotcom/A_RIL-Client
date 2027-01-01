@@ -21,8 +21,9 @@ public class ArilClient implements ClientModInitializer {
  private static long toastAt=System.currentTimeMillis();
  public static void toast(String s){toast=s;toastAt=System.currentTimeMillis();}
  @Override public void onInitializeClient(){
-  menu=KeyBindingHelper.registerKeyBinding(new KeyBinding("A_RIL Dashboard",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,"A_RIL Client"));
-  editor=KeyBindingHelper.registerKeyBinding(new KeyBinding("A_RIL HUD Editor",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_CONTROL,"A_RIL Client"));
+  KeyBinding.Category category=KeyBinding.Category.create(Identifier.of("arilclient","general"));
+  menu=KeyBindingHelper.registerKeyBinding(new KeyBinding("A_RIL Dashboard",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,category));
+  editor=KeyBindingHelper.registerKeyBinding(new KeyBinding("A_RIL HUD Editor",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_CONTROL,category));
   ClientTickEvents.END_CLIENT_TICK.register(mc->{while(menu.wasPressed()) mc.setScreen(new DashboardScreen());while(editor.wasPressed()) mc.setScreen(new HudEditorScreen());});
   HudElementRegistry.addLast(Identifier.of("arilclient", "hud"), (ctx,tick)->renderHud(ctx));
  }
