@@ -1,5 +1,6 @@
 package my.aril.client;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 public class HudEditorScreen extends Screen {
@@ -15,17 +16,19 @@ public class HudEditorScreen extends Screen {
   ArilClient.label(c,"ESC = SAVE POSITION  •  RIGHT SHIFT = MENU",12,height-18,0xFFFFFFFF);
   super.render(c,mx,my,delta);
  }
- @Override public boolean mouseClicked(double mx,double my,int button){
+ @Override public boolean mouseClicked(Click click,boolean doubled){
+  double mx=click.x(),my=click.y();
   int[] xs={ArilClient.fpsX,ArilClient.keysX,ArilClient.coordsX};int[] ys={ArilClient.fpsY,ArilClient.keysY,ArilClient.coordsY};int[] ws={115,99,155};int[] hs={25,123,27};boolean[] on={ArilClient.showFps,ArilClient.showKeys,ArilClient.showCoords};
   for(int i=2;i>=0;i--)if(on[i]&&mx>=xs[i]&&mx<xs[i]+ws[i]&&my>=ys[i]&&my<ys[i]+hs[i]){dragging=i;offsetX=(int)mx-xs[i];offsetY=(int)my-ys[i];return true;}
-  return super.mouseClicked(mx,my,button);
+  return super.mouseClicked(click,doubled);
  }
- @Override public boolean mouseDragged(double mx,double my,int button,double dx,double dy){
+ @Override public boolean mouseDragged(Click click,double dx,double dy){
+  double mx=click.x(),my=click.y();
   if(dragging>=0){int w=dragging==0?115:dragging==1?99:155,h=dragging==1?123:27;
    int x=Math.max(0,Math.min(width-w,(int)mx-offsetX)),y=Math.max(0,Math.min(height-h,(int)my-offsetY));
    if(dragging==0){ArilClient.fpsX=x;ArilClient.fpsY=y;}else if(dragging==1){ArilClient.keysX=x;ArilClient.keysY=y;}else{ArilClient.coordsX=x;ArilClient.coordsY=y;}return true;
-  }return super.mouseDragged(mx,my,button,dx,dy);
+  }return super.mouseDragged(click,dx,dy);
  }
- @Override public boolean mouseReleased(double mx,double my,int button){dragging=-1;return super.mouseReleased(mx,my,button);}
+ @Override public boolean mouseReleased(Click click){dragging=-1;return super.mouseReleased(click);}
  @Override public void close(){ArilClient.toast("HUD layout updated");super.close();}
 }
