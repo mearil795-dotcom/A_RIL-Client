@@ -1,5 +1,6 @@
 package my.aril.client;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 public class DashboardScreen extends Screen {
@@ -27,7 +28,8 @@ public class DashboardScreen extends Screen {
   ArilClient.label(c,title,x+13,y+13,0xFFFFFFFF);ArilClient.label(c,sub,x+13,y+31,0xFFA9B4D2);
   ArilClient.label(c,id==3?"OPEN  >":enabled?"ON  ●":"OFF  ○",x+13,y+53,enabled?0xFFC4B5FD:0xFF94A3B8);
  }
- @Override public boolean mouseClicked(double mx,double my,int button){
+ @Override public boolean mouseClicked(Click click,boolean doubled){
+  double mx=click.x(),my=click.y();
   int w=Math.min(470,width-30),h=Math.min(290,height-30),x=(width-w)/2,y=(height-h)/2+(int)((1-animation)*36),cw=(w-54)/2;
   int col=(int)mx>=x+36+cw?1:0,row=(int)my>=y+142?1:0;
   int cx=x+18+col*(cw+18),cy=y+57+row*85;
@@ -37,6 +39,6 @@ public class DashboardScreen extends Screen {
    if(id==2)ArilClient.showCoords=!ArilClient.showCoords;
    if(id==3){client.setScreen(new HudEditorScreen());return true;}
    ArilClient.toast("Setting updated");return true;
-  }return super.mouseClicked(mx,my,button);
+  }return super.mouseClicked(click,doubled);
  }
 }
